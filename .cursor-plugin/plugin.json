@@ -1,8 +1,8 @@
 {
   "name": "parallel",
   "displayName": "Parallel",
-  "version": "0.2.1",
-  "description": "Web search, content extraction, deep research, data enrichment, entity discovery (FindAll), and web monitoring — powered by parallel-cli.",
+  "version": "0.3.0",
+  "description": "The web, built for agents. Search and read web pages, run deep research, build or enrich lists, and monitor sites for changes.",
   "author": {
     "name": "Parallel Web Systems",
     "email": "support@parallel.ai"
