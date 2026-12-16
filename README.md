@@ -1,10 +1,10 @@
-# Parallel Cursor Plugin
+# Parallel for Cursor and Grok Bot
 
 Use the [Parallel MCP](https://docs.parallel.ai/integrations/mcp/quickstart) for web search, page extraction and Decisions. The plugin also includes [Parallel CLI](https://docs.parallel.ai/integrations/cli) workflows for deep research, enrichment, entity discovery and monitoring.
 
 ## Features
 
-This source package bundles the unified Parallel MCP, six skills, nine commands, and rules for web tool routing and citations. Cursor reviews Marketplace updates separately from GitHub changes. Check the installed version to see which features are available.
+Version 0.4.0 bundles the unified Parallel MCP, 16 skills, nine commands and two rules. The marketplace reviews updates separately from GitHub changes. Check which version you have installed.
 
 The bundled MCP offers web search, page extraction, Decisions, image search and specialized search. You can use these tools without installing the CLI or signing in. Ask in chat to search the web with Parallel, fetch a page with Parallel or check a claim with Parallel Decisions.
 
@@ -25,7 +25,32 @@ Additional commands: `/parallel-setup`, `/parallel-status <run_id>` and `/parall
 
 CLI lookups use Search with its default `basic` mode. Deep research requires an explicit request. FindAll discovers entities, and enrichment adds fields to an existing list. Monitors persist until cancelled and can incur charges on scheduled or triggered executions.
 
+## Research skills
+
+Ask a question in chat, or name one of these ten skills. They use the bundled MCP for public web research and skip the lookup when your prompt already contains the answer.
+
+| Skill | Example |
+| --- | --- |
+| `company-research` | What does Datadog sell and who buys it? |
+| `professional-profiles` | Who runs GitHub today and what was their previous role? |
+| `business-contacts` | Find the official partnerships inbox or contact form for Asana. |
+| `job-openings` | Is Stripe hiring product designers in New York? Link the listings. |
+| `compare-offers` | How much do GitHub Team and GitLab Premium cost for five seats? |
+| `news-research` | What did Nvidia announce this week? Include dates and links. |
+| `reference-check` | Which Python version added `zip(strict=True)`? Link the docs. |
+| `research-papers` | Find the original paper on retrieval-augmented generation for NLP. |
+| `reddit-discussions` | What do Reddit users say about switching from Notion to Obsidian? |
+| `youtube-videos` | Find the official recording of Steve Jobs' Stanford commencement speech. |
+
+For a few public company facts, use `company-research`. For a bulk enrichment job, use `parallel-data-enrichment` with the authenticated CLI.
+
 ## Installation
+
+### Grok Bot
+
+Open [Parallel in the marketplace](https://grok.com/marketplace/plugins/parallel/parallel), choose **Add to Grok Bot**, and check that Parallel appears under **Installed**. Try a research question in a new chat. If you only see six skills and no MCP server, check whether your marketplace has received the update.
+
+### Cursor
 
 1. Install **Parallel** from Cursor's marketplace.
 2. Enable the bundled Parallel MCP if Cursor prompts you to, then ask for a search in chat.
@@ -72,10 +97,12 @@ Follow [Cursor's plugin documentation](https://cursor.com/docs/plugins) and [man
 1. Clone this repository.
 2. Confirm `~/.cursor/plugins/local/parallel` is absent before copying. If it exists, inspect its ownership and contents rather than overwriting it.
 3. Copy the real package directory under that path, including `.cursor-plugin/plugin.json`, `mcp.json`, `skills`, `commands` and `rules`. Exclude `.git` and planning artifacts. Symlinks outside the local plugin directory are skipped.
-4. Reload the disposable Cursor window. Inspect Customize for the package origin, bundled MCP server, six skills, nine commands and two rules at the intended user or project scope.
+4. Reload the disposable Cursor window. Inspect Customize for the package origin, bundled MCP server, 16 skills, nine commands and two rules at the intended user or project scope.
 5. Ask to search the web without naming a provider and confirm Cursor calls the bundled server. Repeat with the separate Parallel Search connector enabled if available. Check page extraction, Decisions and the slash commands. Run `/parallel-setup` with the bundled server enabled and disabled, and verify that readiness matches the tools available on that server.
 
-A same-name marketplace plugin takes precedence over the local copy. Test with that conflict absent only in the disposable environment. Enterprise policy can block local imports; do not change policy to force a test. Opening this repository or adding project-command symlinks does not prove plugin loading.
+Use a disposable profile without another copy of Parallel or a separate connector. Enterprise policy can block local imports. Opening this repository or adding project-command symlinks does not prove plugin loading.
+
+For Grok Bot, test a marketplace install and an upgrade separately. In [Developer mode](https://docs.grok.com/grok-bot/mcp), open **View logs** to check which skills loaded and which server handled each call. Try a question from the table above and a rewrite using only supplied text. The rewrite should make no web calls.
 
 Verify each intended consumer independently, including the IDE, Agents Window and any Cursor CLI workflow. This source update does not establish propagation to cloud agents, Grok or Slack. Local loading and an upgrade rehearsal do not prove an official marketplace update or an existing marketplace install's upgrade.
 
@@ -84,7 +111,7 @@ Verify each intended consumer independently, including the IDE, Agents Window an
 ```text
 .cursor-plugin/plugin.json   Plugin manifest
 mcp.json                     Unified Parallel MCP
-skills/                      6 capability skills
+skills/                      6 capability skills and 10 research skills
 commands/                    9 slash commands
 rules/                       Web tool routing and citation standards
 ```

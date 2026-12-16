@@ -1,8 +1,8 @@
 {
   "name": "parallel",
   "displayName": "Parallel",
-  "version": "0.3.0",
-  "description": "The web, built for agents. Search and read web pages, run deep research, build or enrich lists, and monitor sites for changes.",
+  "version": "0.4.0",
+  "description": "Web search and content extraction with citations, no API key required. Find API docs, code examples, prices, companies, people, jobs, news, papers, Reddit threads and YouTube videos. Use the CLI for deep research, enrichment, FindAll and monitoring.",
   "author": {
     "name": "Parallel Web Systems",
     "email": "support@parallel.ai"
@@ -14,6 +14,17 @@
   "keywords": [
     "web-search",
     "research",
+    "citations",
+    "api-docs",
+    "code-examples",
+    "fact-checking",
+    "company-research",
+    "news",
+    "jobs",
+    "pricing",
+    "research-papers",
+    "reddit",
+    "youtube",
     "data-enrichment",
     "content-extraction",
     "entity-discovery",
