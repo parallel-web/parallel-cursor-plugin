@@ -4,7 +4,7 @@ Use the [Parallel MCP](https://docs.parallel.ai/integrations/mcp/quickstart) for
 
 ## Features
 
-Version 0.4.0 bundles the unified Parallel MCP, 16 skills, nine commands and two rules. The marketplace reviews updates separately from GitHub changes. Check which version you have installed.
+Version 0.4.0 bundles the unified Parallel MCP, 16 skills, nine commands and a citation rule. The marketplace reviews updates separately from GitHub changes. Check which version you have installed.
 
 The bundled MCP offers web search, page extraction, Decisions, image search and specialized search. You can use these tools without installing the CLI or signing in. Ask in chat to search the web with Parallel, fetch a page with Parallel or check a claim with Parallel Decisions.
 
@@ -97,8 +97,9 @@ Follow [Cursor's plugin documentation](https://cursor.com/docs/plugins) and [man
 1. Clone this repository.
 2. Confirm `~/.cursor/plugins/local/parallel` is absent before copying. If it exists, inspect its ownership and contents rather than overwriting it.
 3. Copy the real package directory under that path, including `.cursor-plugin/plugin.json`, `mcp.json`, `skills`, `commands` and `rules`. Exclude `.git` and planning artifacts. Symlinks outside the local plugin directory are skipped.
-4. Reload the disposable Cursor window. Inspect Customize for the package origin, bundled MCP server, 16 skills, nine commands and two rules at the intended user or project scope.
-5. Ask to search the web without naming a provider and confirm Cursor calls the bundled server. Repeat with the separate Parallel Search connector enabled if available. Check page extraction, Decisions and the slash commands. Run `/parallel-setup` with the bundled server enabled and disabled, and verify that readiness matches the tools available on that server.
+4. Reload the disposable Cursor window. Inspect Customize for the package origin, bundled MCP server, 16 skills, nine commands and a citation rule at the intended user or project scope.
+5. Try a research question from the table without naming a provider. Record which skill loads and which tool runs first. A generic search or URL read should leave the choice of provider open. Repeat with a specific provider request and check that the agent honors it.
+6. Test `/parallel-search` and `/parallel-extract` with the bundled server enabled. Check that they use Search and Fetch respectively. Run `/parallel-setup` with the server enabled and disabled and confirm that it reports the availability of Search, Fetch and Decisions accurately.
 
 Use a disposable profile without another copy of Parallel or a separate connector. Enterprise policy can block local imports. Opening this repository or adding project-command symlinks does not prove plugin loading.
 
@@ -113,7 +114,7 @@ Verify each intended consumer independently, including the IDE, Agents Window an
 mcp.json                     Unified Parallel MCP
 skills/                      6 capability skills and 10 research skills
 commands/                    9 slash commands
-rules/                       Web tool routing and citation standards
+rules/                       Citation standards
 ```
 
 ## License
